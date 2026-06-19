@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSZip for ZIP download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Image Compressor</h1>
+      <p>ブラウザで完結する安全で高速な写真圧縮ツール</p>
+    </header>
+
+    <main>
+      <section class="dropzone-container">
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-content">
+            <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <p>ここに画像をドラッグ＆ドロップ</p>
+            <p class="sub-text">または</p>
+            <label class="btn-primary">
+              ファイルを選択
+              <input type="file" id="fileInput" multiple accept="image/jpeg, image/png, image/webp" hidden>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-panel">
+        <h2>圧縮設定</h2>
+        
+        <div class="preset-buttons">
+          <button class="btn-preset active" data-preset="mail">メール添付 (小)</button>
+          <button class="btn-preset" data-preset="sns">SNS・ブログ (中)</button>
+          <button class="btn-preset" data-preset="high">高品質 (大)</button>
+          <button class="btn-preset" data-preset="custom">詳細設定</button>
+        </div>
+
+        <div id="customSettings" class="custom-settings disabled">
+          <div class="setting-group">
+            <label for="qualitySlider">品質: <span id="qualityValue">70</span>%</label>
+            <input type="range" id="qualitySlider" min="0" max="100" value="70" disabled>
+          </div>
+          <div class="setting-group">
+            <label for="maxWidthInput">最大幅 (px):</label>
+            <input type="number" id="maxWidthInput" value="1200" disabled>
+          </div>
+          <div class="setting-group">
+            <label for="maxHeightInput">最大高さ (px):</label>
+            <input type="number" id="maxHeightInput" value="1200" disabled>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-panel">
+        <div class="preview-header">
+          <h2>処理結果 <span id="fileCount">(0件)</span></h2>
+          <button id="downloadZipBtn" class="btn-primary" disabled>ZIPで一括ダウンロード</button>
+        </div>
+        <div id="previewList" class="preview-list">
+          <div class="empty-state">画像を追加するとここにプレビューが表示されます</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
